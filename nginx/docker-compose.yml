@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+   nginx:
+    image: nginx:1.27.0
+    container_name: nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf:/etc/nginx/conf.d  # Nginx配置
+      - ./nginx/ssl:/etc/nginx/ssl        # SSL证书目录
+      - ./nginx/logs:/var/log/nginx       # 日志目录
+      - ./nginx/html:/usr/share/nginx/html # 静态资源目录

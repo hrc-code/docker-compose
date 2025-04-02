@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  filecodebox:
+    image:  lanol/filecodebox:latest
+    container_name: filecodebox
+    restart: always
+    ports:
+      - "12345:12345"  # 默认Web访问端口
+    volumes:
+      - ./filecodebox_data:/app/data  # 持久化存储上传的文件
+    networks:
+      - dev
+
+
+networks:
+  dev:
+    driver: bridge
+    external: true      
+

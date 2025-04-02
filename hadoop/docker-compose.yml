@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  hadoop:
+    image: apache/hadoop:2
+    container_name: hadoop-container1
+    ports:
+      - "5007:50070"  # HDFS NameNode Web UI
+      - "8088:8088"    # YARN ResourceManager Web UI
+      - "9000:9000"    # HDFS RPC
+      - "9870:9870"    # HDFS NameNode Web UI (新版本)
+      - "1988:19888"  # JobHistory Server Web UI
+ 
