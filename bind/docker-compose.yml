@@ -1,0 +1,17 @@
+services:
+  dns:
+    image: sameersbn/bind:9.16.1-20200524
+    container_name: dns-server
+    hostname: dns-server
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "10000:10000/tcp"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - ROOT_PASSWORD=root
+      - WEBMIN_ENABLED=true
+      - WEBMIN_INIT_SSL_ENABLED=false
+    restart: always
