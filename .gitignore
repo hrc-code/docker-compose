@@ -1,1 +1,10 @@
 *.log
+logs
+
+log
+*.socket
+run
+sockets
+*secret*
+
+gitlab
