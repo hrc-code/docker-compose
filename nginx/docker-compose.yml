@@ -4,6 +4,7 @@ services:
    nginx:
     image: nginx:1.27.0
     container_name: nginx
+    hostname: 'nginx'
     restart: always
     ports:
       - "80:80"

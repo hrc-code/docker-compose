@@ -3,7 +3,8 @@ version: '3.8'
 services:
   hadoop:
     image: apache/hadoop:2
-    container_name: hadoop-container1
+    container_name: hadoop
+    hostname: 'hadoop'
     ports:
       - "5007:50070"  # HDFS NameNode Web UI
       - "8088:8088"    # YARN ResourceManager Web UI

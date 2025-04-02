@@ -2,6 +2,7 @@ services:
   portainer:
     image: portainer/portainer-ce:2.27.3-alpine
     container_name: portainer
+    hostname: 'portainer'
     ports:
       - "9443:9443"
       - "8000:8000"  # Edge Agent 通信端口（可选）

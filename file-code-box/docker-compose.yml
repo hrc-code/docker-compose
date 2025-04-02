@@ -2,6 +2,7 @@ services:
   filecodebox:
     image:  lanol/filecodebox:latest
     container_name: filecodebox
+    hostname: 'filecodebox'
     ports:
       - "12345:12345"  # 默认Web访问端口
     volumes:
