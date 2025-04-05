@@ -12,3 +12,6 @@ gitlab
 filecodebox_data
 
 data
+
+mysql-data
+mysql-init
