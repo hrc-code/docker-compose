@@ -1,3 +1,4 @@
+name: minio
 services:
   minio:
     image: quay.io/minio/minio:latest
@@ -5,7 +6,7 @@ services:
     hostname: minio
     restart: unless-stopped
     ports:
-      - "9000:9000"  # API端口（S3协议）
+      # - "9000:9000"  # API端口（S3协议）
       - "9001:9001"  # 控制台端口（Web管理界面）
     volumes:
       - ./minio_data:/data               # 持久化存储数据
@@ -32,3 +33,5 @@ services:
 networks:
   dev:
     driver: bridge
+    external: true
+    name: dev   

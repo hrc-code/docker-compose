@@ -1,3 +1,4 @@
+name: filecodebox
 services:
   filecodebox:
     image:  lanol/filecodebox:latest
@@ -7,4 +8,12 @@ services:
       - "12345:12345"  # 默认Web访问端口
     volumes:
       - ./filecodebox_data:/app/data  # 持久化存储上传的文件   
+    networks:
+      - dev
 
+
+networks:
+  dev:
+    driver: bridge
+    external: true
+    name: dev   

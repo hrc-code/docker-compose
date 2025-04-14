@@ -13,5 +13,8 @@ filecodebox_data
 
 data
 
+minio_config
+minio-data
+
 mysql-data
 mysql-init

@@ -1,4 +1,5 @@
 version: '3.8'
+name: nginx
 
 services:
    nginx:
@@ -15,3 +16,12 @@ services:
       - ./nginx/ssl:/etc/nginx/ssl        # SSL证书目录
       - ./nginx/logs:/var/log/nginx       # 日志目录
       - ./nginx/html:/usr/share/nginx/html # 静态资源目录
+    networks:
+      - dev
+
+
+networks:
+  dev:
+    driver: bridge
+    external: true
+    name: dev
