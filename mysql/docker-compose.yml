@@ -3,7 +3,7 @@ services:
     image: mysql:8.0.23 
     container_name: mysql # 容器名称
     hostname: mysql
-    restart: always # 容器崩溃时自动重启
+    # restart: always # 容器崩溃时自动重启
     environment:
       MYSQL_ROOT_PASSWORD: root # 设置 root 用户密码
       # MYSQL_DATABASE: mydatabase # 创建初始数据库
