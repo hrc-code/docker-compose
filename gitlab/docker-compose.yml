@@ -9,10 +9,10 @@ services:
       GITLAB_OMNIBUS_CONFIG: |
         # 外部访问URL
         external_url 'http://gitlab.hrc.dev'  # 替换为你的域名或IP
-    ports:
-      - "800:80"           # HTTP访问端口
-      - "4433:443"         # HTTPS访问端口
-      - "2222:22"         # SSH克隆端口（避免与宿主机22冲突）
+    # ports:
+    #   - "800:80"           # HTTP访问端口
+    #   - "4433:443"         # HTTPS访问端口
+    #   - "2222:22"         # SSH克隆端口（避免与宿主机22冲突）
     volumes:
       - ./gitlab/config:/etc/gitlab          # 配置文件
       - ./gitlab/logs:/var/log/gitlab        # 日志文件
