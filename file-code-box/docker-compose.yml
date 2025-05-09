@@ -1,7 +1,7 @@
 name: filecodebox
 services:
   filecodebox:
-    image:  lanol/filecodebox:latest
+    image:  docker.1ms.run/lanol/filecodebox
     container_name: file
     hostname: 'filecodebox'
     ports:

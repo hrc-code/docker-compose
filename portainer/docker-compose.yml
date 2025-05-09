@@ -1,6 +1,7 @@
+name: portainer
 services:
   portainer:
-    image: portainer/portainer-ce:2.27.3-alpine
+    image: docker.1ms.run/portainer/portainer
     container_name: portainer
     hostname: 'portainer'
     # ports:
