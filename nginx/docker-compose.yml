@@ -1,9 +1,8 @@
-version: '3.8'
 name: nginx
 
 services:
    nginx:
-    image: nginx:1.27.0
+    image: docker.1ms.run/nginx:1.27.0
     container_name: nginx
     hostname: 'nginx'
     restart: always
