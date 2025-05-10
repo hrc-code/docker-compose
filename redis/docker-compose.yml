@@ -1,0 +1,19 @@
+name: redis
+services:
+  redis:
+    image: docker.1ms.run/library/redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data:/data
+    command: ["redis-server", "--appendonly yes"]
+    networks:
+      - dev
+
+
+networks:
+  dev:
+    driver: bridge
+    external: true
+    name: dev   
