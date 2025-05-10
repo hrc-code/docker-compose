@@ -2,13 +2,14 @@ name: gitlab
 
 services:
   gitlab:
-    image: gitlab/gitlab-ce:latest
+    image: docker.1ms.run/yrzr/gitlab-ce-arm64v8:17.9.8-ce.0
     container_name: gitlab
     hostname: 'gitlab.hrc.dev'  # 替换为你的域名或IP
     environment:
       GITLAB_OMNIBUS_CONFIG: |
         # 外部访问URL
         external_url 'http://gitlab.hrc.dev'  # 替换为你的域名或IP
+      GITLAB_ROOT_PASSWORD: ODIeLQnVb+GpkJjFlG3365QskpsLbN7Xo5mFO2E3kIQ=
     # ports:
     #   - "800:80"           # HTTP访问端口
     #   - "4433:443"         # HTTPS访问端口
