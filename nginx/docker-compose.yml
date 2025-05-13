@@ -5,7 +5,6 @@ services:
     image: docker.1ms.run/nginx:1.27.0
     container_name: nginx
     hostname: 'nginx'
-    restart: always
     ports:
       - "80:80"
       - "443:443"
