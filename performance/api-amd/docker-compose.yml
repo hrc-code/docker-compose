@@ -1,0 +1,11 @@
+services:
+  performance-api:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_api_amd
+    container_name: performance-api
+    env_file:
+      - my.env
+    ports:
+      - "9090:9090"
+    command: /bin/bash -c "java -jar my-project-1.0.0-SNAPSHOT.jar --server.address=0.0.0.0 "
+
+
