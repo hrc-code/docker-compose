@@ -1,0 +1,26 @@
+name: n8n
+services:
+  n8n:
+    image: docker.1ms.run/n8nio/n8n:1.93.0
+    container_name: n8n
+    environment:
+      #可以通过http访问
+      - N8N_SECURE_COOKIE=false
+    ports:
+      - "5678:5678"
+    volumes:
+      - data:/home/node/.n8n
+    networks:
+      - dev  
+
+volumes:
+     data:
+
+networks:
+  dev:
+    driver: bridge
+    external: true
+    name: dev      
+
+
+ 
