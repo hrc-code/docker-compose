@@ -1,0 +1,16 @@
+name: ddns-go
+services:
+  ddns-go:
+    image:  docker.1panel.live/jeessy/ddns-go:latest
+    container_name: ddns-go
+    restart: always
+    # network_mode: host
+    ports:
+      - "9876:9876"
+    volumes:
+      -  data:/root
+
+
+volumes:
+   data:
+
