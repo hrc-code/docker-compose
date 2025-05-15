@@ -20,7 +20,7 @@ services:
     networks:
       - performance
   proxy:
-    image: docker.1ms.run/library/nginx:latest
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_amd
     hostname: performance_proxy
     container_name: performance_proxy
     ports:
