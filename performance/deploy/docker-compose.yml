@@ -1,7 +1,7 @@
 name: performance
 services:
   web:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_web_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_web_amd
     hostname: performance_web
     container_name: performance_web
     # ports:
@@ -9,7 +9,7 @@ services:
     networks:
       - performance  
   performance-api:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_api_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_api_amd
     container_name: performance_api
     hostname: performance_api
     env_file:
@@ -24,7 +24,7 @@ services:
     hostname: performance_proxy
     container_name: performance_proxy
     ports:
-      - "80:80"
+      - "81:80"
     volumes:
       - ./conf:/etc/nginx/conf.d
     networks:

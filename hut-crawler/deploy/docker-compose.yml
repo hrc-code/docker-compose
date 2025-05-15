@@ -1,0 +1,10 @@
+name: hut-crawler
+services:
+  hut-crawler:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_amd
+    container_name: hut-crawler
+    ports:
+      - "32412:32412"
+    env_file:
+      - .env
+    command: /bin/sh -c "python app.py"
