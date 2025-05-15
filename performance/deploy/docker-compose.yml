@@ -1,0 +1,35 @@
+name: performance
+services:
+  web:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_web_arm
+    hostname: performance_web
+    container_name: performance_web
+    # ports:
+    #   - "81:80"
+    networks:
+      - performance  
+  performance-api:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_api_arm
+    container_name: performance_api
+    hostname: performance_api
+    env_file:
+      - my.env
+    # ports:
+    #   - "9090:9090"
+    command: /bin/bash -c "java -jar my-project-1.0.0-SNAPSHOT.jar --server.address=0.0.0.0 "
+    networks:
+      - performance
+  proxy:
+    image: docker.1ms.run/library/nginx:latest
+    hostname: performance_proxy
+    container_name: performance_proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./conf:/etc/nginx/conf.d
+    networks:
+      - performance     
+
+networks:
+  performance:
+    driver: bridge

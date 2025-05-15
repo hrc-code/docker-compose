@@ -1,7 +1,0 @@
-services:
-  web:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_web_arm
-    hostname: performance_web
-    ports:
-      - "81:80"
-    
