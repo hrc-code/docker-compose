@@ -1,0 +1,35 @@
+name: qqbot_webhook
+services:
+  qqbot_webhook:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:qqbot_webhook_arm
+    container_name: qqbot-webhook
+    # ports:
+    #   - "8080:8080"
+    env_file:
+      - .env
+    command:  /bin/sh -c "java -jar /app/target/qqbot_webhook.jar"
+    networks:
+      - qqbot_webhook
+  hut-crawler:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_arm
+    container_name: qqbot-webhook-hut-crawler
+    # ports:
+      # - "32412:32412"
+    env_file:
+      - .env
+    command: /bin/sh -c "python app.py"  
+    networks:
+      - qqbot_webhook
+  proxy:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_arm
+    container_name: qqbot-webhook-proxy
+    ports:
+      - "83:80"
+    volumes:
+      - ./conf:/etc/nginx/conf.d
+    networks:
+      - qqbot_webhook     
+
+networks:
+  qqbot_webhook:
+    driver: bridge

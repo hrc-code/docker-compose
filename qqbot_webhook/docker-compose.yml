@@ -1,0 +1,12 @@
+name: qqbot_webhook
+services:
+  qqbot_webhook:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:qqbot_webhook_arm
+    container_name: qqbot_webhook
+    hostname: qqbot_webhook
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    command:  /bin/sh -c "java -jar /app/target/qqbot_webhook.jar"
+
