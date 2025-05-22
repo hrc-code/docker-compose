@@ -4,7 +4,7 @@ services:
       container_name: performance_api
       hostname: performance_api
       env_file:
-        - my.env
+        - .env
       # ports:
       #   - "9090:9090"
       command: /bin/bash -c "java -jar my-project-1.0.0-SNAPSHOT.jar --server.address=0.0.0.0 "
