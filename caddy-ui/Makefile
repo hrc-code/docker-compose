@@ -65,6 +65,9 @@ deploy:
 	@make log
 
 
+
+# 容器相关
+
 log:
 	$(SSH_CMD) "cd $(HOME_DIR)/deploy && docker compose logs -f"
 
@@ -75,12 +78,22 @@ ps-a:
 	$(SSH_CMD) "docker ps "
 
 
+
+
+
+## 工具类
+
 ip:
 	@$(SSH_CMD) "curl -s ip.me"
 	@$(SSH_CMD) "hostname -I | awk '{print $$1}'"
 
 ping:
 	@$(SSH_CMD) "ping -c 4 temp.huthrc.top"
+
+
+
+
+## ssh 相关
 
 ssh:
 	@$(SSH_CMD) 

@@ -1,0 +1,25 @@
+name: take_out
+services:
+  take_out:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:take_out_amd
+    hostname: take-out
+    container_name: take-out
+    # ports:
+    #   - "8080:8080"
+    networks:
+      - take_out
+    command: /bin/sh -c "java  -Dspring.profiles.active=prod -jar  target/takeOut-1.0-SNAPSHOT.jar"
+  proxy:
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_amd
+    container_name: take-out-proxy
+    ports:
+      - "${HOST_PORT}:80"
+    volumes:
+      - ./conf:/etc/nginx/conf.d
+      # - ./html:/usr/share/nginx/html
+    networks:
+      - take_out     
+
+networks:
+  take_out:
+    driver: bridge
