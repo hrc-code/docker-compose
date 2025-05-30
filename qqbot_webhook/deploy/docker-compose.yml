@@ -1,7 +1,7 @@
 name: qqbot_webhook
 services:
   qqbot_webhook:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:qqbot_webhook_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:qqbot_webhook_amd
     container_name: qqbot-webhook
     # ports:
     #   - "8080:8080"
@@ -11,7 +11,7 @@ services:
     networks:
       - qqbot_webhook
   hut-crawler:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_amd
     container_name: qqbot-webhook-hut-crawler
     # ports:
       # - "32412:32412"
@@ -21,7 +21,7 @@ services:
     networks:
       - qqbot_webhook
   proxy:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_amd
     container_name: qqbot-webhook-proxy
     ports:
       - "83:80"
