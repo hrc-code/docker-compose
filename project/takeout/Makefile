@@ -20,7 +20,7 @@ pre: docker-env
 
 docker-env:
 	@echo "开始检测docker环境"
-	@$(SSH_CMD) "command -v docker >/dev/null 2>&1 || { echo 'Docker not found, installing...'; if [ -f /etc/alinux-release ]; then sudo yum install -y docker-ce docker-ce-cli containerd.io; else curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun; fi; }"
+	@$(SSH_CMD) "command -v docker >/dev/null 2>&1 || { echo 'Docker not found, installing...'; if [ -f /etc/alinux-release ]; then curl -fsSL http://shell.huthrc.top/docker-centos.sh | bash ; else curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun; fi; }"
 	@$(SSH_CMD) "sudo systemctl start docker"
 	@$(SSH_CMD) "sudo systemctl enable docker"
 	@$(SSH_CMD) "docker -v"

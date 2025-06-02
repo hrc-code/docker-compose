@@ -13,7 +13,11 @@ run:
 	@echo $(IMAGE_NAME)
 	@  docker compose -f deploy/docker-compose.yml  --env-file .env  up
 
- 
+hk-pre: hk-base-env caddy-ui-env ip
+	@echo "=========前提================="
+	@echo "请先修改deploy文件下的.env中 SSH_HOST_IP "
+	@echo "=========================="
+
 pre: base-env caddy-ui-env ip
 	@echo "=========前提================="
 	@echo "请先修改deploy文件下的.env中 SSH_HOST_IP "
@@ -29,6 +33,8 @@ caddy-ui-env: caddy-env
 	@$(SSH_CMD) "if [ ! -f /etc/caddy/caddy-error.log ]; then echo 'caddy-error.log not found, creating...'; sudo mkdir -p /etc/caddy && sudo touch /etc/caddy/caddy-error.log; fi"
 	@echo "=========结束检测caddy-ui环境======"
 base-env: docker-env ssh-env
+
+hk-base-env: docker-env-hk ssh-env
 
 # 环境检测
 ssh-env:
@@ -48,6 +54,16 @@ caddy-env:
 	@$(SSH_CMD) "caddy version"
 	@echo "caddy installed"
 	@echo "======结束检测caddy环境检测====="
+
+docker-env-hk:
+	@echo "开始检测docker环境"
+	@$(SSH_CMD) "mkdir -p /etc/apt/sources.list.d"
+	@$(SSH_CMD) "command -v docker >/dev/null 2>&1 ||   curl -fsSL https://get.docker.com | bash -s docker"
+	@$(SSH_CMD) "sudo systemctl start docker"
+	@$(SSH_CMD) "sudo systemctl enable docker"
+	@$(SSH_CMD) "docker -v"
+	@echo "docker installed"
+
 docker-env:
 	@echo "开始检测docker环境"
 
