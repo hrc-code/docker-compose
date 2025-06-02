@@ -1,7 +1,7 @@
 name: hut-crawler
 services:
   hut-crawler:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:hut-crawler_amd
     container_name: hut-crawler
     hostname: hut-crawler
     # ports:
@@ -12,7 +12,7 @@ services:
     networks:
       - hut-crawler
   proxy:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_arm
+    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:nginx_amd
     hostname: hut-crawler_proxy
     container_name: hut-crawler_proxy
     ports:
