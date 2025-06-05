@@ -6,6 +6,11 @@ SSH_CMD =echo $(SSH_HOST) && ssh -o StrictHostKeyChecking=no -i ${SSH_KEY} $(SSH
 PROJECT_NAME = $(notdir $(CURDIR))
 HOME_DIR =~/$(PROJECT_NAME)
 
+run:
+	@echo "当前镜像:" 
+	@echo $(IMAGE_NAME)
+	@  docker compose -f deploy/docker-compose.yml  --env-file .env  up
+
 deploy: 
 	scp  -i ${SSH_KEY}  -r . $(SSH_HOST):$(HOME_DIR)
 	$(SSH_CMD) "cd $(HOME_DIR)/deploy &&  docker compose pull && docker compose up -d"
@@ -33,4 +38,10 @@ sh:
 	@$(SSH_CMD) $(cmd)	
 
 ssh-clear:
-	ssh-keygen -R 8.134.159.160
+	ssh-keygen -R 8.138.254.185
+
+
+
+## 工具类
+ip:
+	@$(SSH_CMD) "curl -s ip.me"
