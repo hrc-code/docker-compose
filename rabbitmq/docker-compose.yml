@@ -1,0 +1,18 @@
+name: rabbitmq
+services:
+  rabbitmq:
+    image: docker.1ms.run/library/rabbitmq:management-alpine
+    container_name: rabbitmq
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"       # AMQP 协议端口
+      - "15672:15672"     # RabbitMQ 管理界面端口
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    volumes:
+      - data:/var/lib/rabbitmq
+    # restart: unless-stopped
+
+volumes:
+  data:
