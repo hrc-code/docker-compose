@@ -1,0 +1,7 @@
+services:
+  ide:
+    build:
+      context: .
+      dockerfile: ubuntu.dockerfile
+      command: tail -f /dev/null
+
