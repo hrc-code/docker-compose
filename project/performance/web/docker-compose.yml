@@ -1,8 +1,0 @@
-services:
-  web:
-    image: registry.cn-hangzhou.aliyuncs.com/huthrc/dev:performance_web_amd
-    hostname: performance_web
-    container_name: performance_web
-    ports:
-      - "81:80"
-    
