@@ -3,40 +3,38 @@
 # 需要改的地方
 include .env
 
+# 获取当前目录名
+CURRENT_DIR_NAME := $(notdir $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST)))))
+
 SSH_CMD =echo $(DEV_SSH_HOST) && ssh -o StrictHostKeyChecking=no -i ${DEV_SSH_KEY}  $(DEV_SSH_HOST)
 PROJECT_NAME = $(notdir $(CURDIR))
 HOME_DIR =~/$(PROJECT_NAME)
 
 
+#  前提条件
+hk-pre: hk-base-env caddy-ui-env ip
+
+pre: base-env ip caddy-ui-env 
+
+caddy-ui-env:
+	 @echo "======重点====="
+	 @echo "记得scp Caddyfile 到服务器上"
+	 @echo "======重点====="
+
+
+ 
 run:
 	@echo "当前镜像:" 
 	@echo $(IMAGE_NAME)
 	@  docker compose -f deploy/docker-compose.yml  --env-file .env  up
 
-hk-pre: hk-base-env caddy-ui-env ip
-	@echo "=========前提================="
-	@echo "请先修改deploy文件下的.env中 SSH_HOST_IP "
-	@echo "=========================="
 
-pre: base-env caddy-ui-env ip
-	@echo "=========前提================="
-	@echo "请先修改deploy文件下的.env中 SSH_HOST_IP "
-	@echo "=========================="
 
-caddy-ui-env: caddy-env
-	@echo "=========开始检测caddy-ui环境======"
-	@echo "查看/etc/caddy/caddy-access.log 是否存在"
-	@$(SSH_CMD) "if [ ! -f /etc/caddy/caddy-access.log ]; then echo 'caddy-access.log not found, creating...'; sudo mkdir -p /etc/caddy && sudo touch /etc/caddy/caddy-access.log; fi"
-	@echo "查看/etc/caddy/Caddyfile 是否存在"
-	@$(SSH_CMD) "if [ ! -f /etc/caddy/Caddyfile ]; then echo 'Caddyfile not found, creating...'; sudo mkdir -p /etc/caddy && sudo touch /etc/caddy/Caddyfile; fi"
-	@echo "查看/etc/caddy/caddy-error.log 是否存在"
-	@$(SSH_CMD) "if [ ! -f /etc/caddy/caddy-error.log ]; then echo 'caddy-error.log not found, creating...'; sudo mkdir -p /etc/caddy && sudo touch /etc/caddy/caddy-error.log; fi"
-	@echo "=========结束检测caddy-ui环境======"
-base-env: docker-env ssh-env
+base-env: docker-env 
 
 hk-base-env: docker-env-hk ssh-env
 
-# 环境检测
+	@$(SSH_CMD) "ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519"
 ssh-env:
 	@echo "开始检测ssh环境"
 	@$(SSH_CMD) "command -v ssh >/dev/null 2>&1 || { echo 'SSH not found, installing...'; yum install -y openssh-server; }"
@@ -75,7 +73,7 @@ docker-env:
 
 
 deploy: 
-	@scp  -o StrictHostKeyChecking=no -r . $(DEV_SSH_HOST):$(HOME_DIR)
+	@rsync -avz --exclude='Caddyfile'  -r . $(DEV_SSH_HOST):$(HOME_DIR)
 	@$(SSH_CMD) "cd $(HOME_DIR)/deploy &&  docker compose pull && docker compose down && docker compose up -d"
 	@make ps
 	@make log
@@ -121,7 +119,8 @@ ssh-clean:
 	ssh-keygen -R  ${DEV_IP}
 
 cp:
-		scp -r  $(name)  $(DEV_SSH_HOST):~
+	  @$(SSH_CMD) "mkdir -p $(HOME_DIR)/$(CURRENT_DIR_NAME) && cd $(HOME_DIR)/$(CURRENT_DIR_NAME) && echo '当前目录: ' && pwd"
+		scp -r  $(name)  $(DEV_SSH_HOST):$(HOME_DIR)/$(CURRENT_DIR_NAME)
 
 sh:
 	$(SSH_CMD) $(cmd)

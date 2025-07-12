@@ -3,13 +3,14 @@ services:
   caddy-ui:
     image: ${IMAGE_NAME}
     container_name: caddy-ui
-    ports:
-      - "${HOST_PORT}:8080"
+    network_mode: "host"
     volumes:
-      - /etc/caddy/Caddyfile:/app/Caddyfile
-      - ~/.ssh/id_ed25519:/app/id_ed25519
-      - /etc/caddy/caddy-access.log:/app/caddy-access.log
-      - /etc/caddy/caddy-error.log:/app/caddy-error.log
+      - .././Caddyfile:/app/Caddyfile
+      - data:/data
     env_file:
       - .env
-  #  command: ["."]
+    command: sh -c "caddy start & sleep 1 && sh /app/cmd.sh"
+
+    
+volumes:
+  data:
