@@ -9,7 +9,7 @@ PROJECT_NAME = $(notdir $(CURDIR))
 HOME_DIR =~/$(PROJECT_NAME)
 ## 新机器执行命令
 pre: docker-env
-	@echo "no need to run this command again"
+	@echo "没有需要需要执行的命令"
 
 
 
