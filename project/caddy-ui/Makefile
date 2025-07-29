@@ -118,7 +118,7 @@ DEV_IP := $(shell echo $(DEV_SSH_HOST) | cut -d'@' -f2)
 ssh-clean:
 	ssh-keygen -R  ${DEV_IP}
 
-cp:
+scp:
 	  @$(SSH_CMD) "mkdir -p $(HOME_DIR)/$(CURRENT_DIR_NAME) && cd $(HOME_DIR)/$(CURRENT_DIR_NAME) && echo '当前目录: ' && pwd"
 		scp -r  $(name)  $(DEV_SSH_HOST):$(HOME_DIR)/$(CURRENT_DIR_NAME)
 
