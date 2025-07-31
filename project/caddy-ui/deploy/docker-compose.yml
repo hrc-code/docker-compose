@@ -3,6 +3,7 @@ services:
   caddy-ui:
     image: ${IMAGE_NAME}
     container_name: caddy-ui
+    restart: unless-stopped
     network_mode: "host"
     volumes:
       - .././Caddyfile:/app/Caddyfile
