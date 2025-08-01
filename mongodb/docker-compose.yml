@@ -1,0 +1,37 @@
+name: mongodb
+services:
+  mongodb:
+    image: mongo:5
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root  # 设置 root 用户名
+      MONGO_INITDB_ROOT_PASSWORD: root  # 设置 root 密码
+      # MONGO_INITDB_DATABASE: myappdb  # 可选：初始化时创建的数据库
+    ports:
+      - "27017:27017"  # 将容器的 27017 端口映射到主机
+    volumes:
+      - mongodb-data:/data/db  # 持久化 MongoDB 数据目录
+      - mongodb-config:/data/configdb  # 持久化配置数据（用于副本集等）
+      # - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js  # 可选：初始化脚本
+    # networks:
+    #   - mongodb-network
+
+
+volumes:
+  mongodb-data:  # 定义数据卷以持久化 MongoDB 数据
+    driver: local
+  mongodb-config:  # 定义配置数据卷
+    driver: local
+
+# 可选：定义一个自定义网络，便于容器间通信
+# networks:
+#   mongodb-network:
+#     driver: bridge
+
+# 可选：如果需要更详细的日志配置，可以添加
+# logging:
+#   driver: "json-file"
+#   options:
+#     max-size: "10m"
+#     max-file: "3"
