@@ -2,7 +2,7 @@ name: mysql
 
 services:
   mysql:
-    image: m.daocloud.io/docker.io/mysql:8.4.5
+    image: mysql:5.7.44-oraclelinux7
     container_name: mysql # 容器名称
     hostname: mysql
     # restart: always # 容器崩溃时自动重启
@@ -14,14 +14,18 @@ services:
     ports:
       - "3306:3306" # 将主机的 3306 端口映射到容器的 3306 端口
     volumes:
-      - ./mysql-data:/var/lib/mysql # 挂载数据目录以持久化数据
+      - mysql-data:/var/lib/mysql # 挂载数据目录以持久化数据
       # - ./mysql-init:/docker-entrypoint-initdb.d #   挂载初始化脚本目录（可选）
-    networks:
-      - dev
+    # networks:
+    #   - dev
 
 
-networks:
-  dev:
-    driver: bridge
-    external: true
-    name: dev      
+volumes:
+  mysql-data: # 定义数据卷以持久化 MySQL 数据
+    driver: local
+
+# networks:
+#   dev:
+#     driver: bridge
+#     external: true
+#     name: dev      
