@@ -1,0 +1,22 @@
+name: rancher
+
+services:
+  rancher:
+    image: rancher/rancher
+    container_name: rancher-server
+    privileged: true     
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - rancher-data:/var/lib/rancher
+      # - ./certs:/var/lib/rancher/etc/ssl:ro  # 如果使用自定义证书
+      - auditlog:/var/log/auditlog
+
+volumes:
+  rancher-data:
+    driver: local
+  certs:
+    driver: local
+  auditlog:
+    driver: local
