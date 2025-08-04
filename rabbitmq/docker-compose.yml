@@ -1,7 +1,7 @@
 name: rabbitmq
 services:
   rabbitmq:
-    image: docker.1ms.run/library/rabbitmq:management-alpine
+    image: rabbitmq:management-alpine
     container_name: rabbitmq
     hostname: rabbitmq
     ports:
