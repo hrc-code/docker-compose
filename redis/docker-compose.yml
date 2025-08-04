@@ -1,19 +1,22 @@
 name: redis
 services:
   redis:
-    image: docker.1ms.run/library/redis
+    image: redis:5.0.14-bullseye
     container_name: redis
     ports:
       - "6379:6379"
     volumes:
-      - ./data:/data
+      -  redis-data:/data
     command: ["redis-server", "--appendonly yes"]
-    networks:
-      - dev
+    # networks:
+    #   - dev
 
 
-networks:
-  dev:
-    driver: bridge
-    external: true
-    name: dev   
+volumes:
+  redis-data: # 定义数据卷以持久化 Redis 数据
+    driver: local
+# networks:
+#   dev:
+#     driver: bridge
+#     external: true
+#     name: dev   

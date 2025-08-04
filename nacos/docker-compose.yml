@@ -1,7 +1,7 @@
 name: nacos-standalone
 services:
   nacos:
-    image: docker.1panel.live/nacos/nacos-server:v2.5.1
+    image: nacos/nacos-server:v2.5.1
     container_name: nacos
     environment:
       - MODE=standalone
@@ -13,7 +13,7 @@ services:
       # - MYSQL_SERVICE_DB_NAME=nacos_config
     ports:
       - "8848:8848"
-      - "9555:9555"
+      - "9848:9848"
     volumes:
       - nacos-logs:/home/nacos/logs
       - nacos-data:/home/nacos/data
