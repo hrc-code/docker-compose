@@ -1,9 +1,9 @@
 name: rocketmq
 services:
   # Name Server
-  rmqnamesrv:
+  rocketmq-namesrv:
     image: apache/rocketmq:5.2.0
-    container_name: rmqnamesrv
+    container_name: rocketmq-namesrv
     ports:
       - "9876:9876" # Name Server 默认端口
     command: ["sh", "-c", "/home/rocketmq/rocketmq-5.2.0/bin/mqnamesrv"]
@@ -16,9 +16,9 @@ services:
       - rocketmq-network
 
   # Broker
-  rmqbroker:
+  rocketmq-broker:
     image: apache/rocketmq:5.2.0
-    container_name: rmqbroker
+    container_name: rocketmq-broker
     ports:
       - "10911:10911" # Broker 默认端口 (for producer/consumer)
       - "10909:10909" # Broker 默认端口 (for filter server)
@@ -26,13 +26,13 @@ services:
     volumes:
       - broker-logs:/home/rocketmq/logs
       - broker-store:/root/rocketmq/store
-      - ./broker.conf:/home/rocketmq/conf/broker.conf # 挂载自定义配置文件
+      - ~/code/docker-compose/rocketmq/broker.conf:/home/rocketmq/conf/broker.conf # 挂载自定义配置文件
     environment:
       TZ: Asia/Shanghai
       # 设置 JVM 参数，根据你的机器内存调整
       JAVA_OPT_EXT: "-server -Xms1g -Xmx1g -Xmn512m"
     depends_on:
-      - rmqnamesrv
+      - rocketmq-namesrv
     networks:
       - rocketmq-network
 
