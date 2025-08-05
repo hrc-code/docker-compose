@@ -13,6 +13,7 @@ services:
       # - MYSQL_SERVICE_DB_NAME=nacos_config
     ports:
       - "8848:8848"
+      # rpc端口
       - "9848:9848"
     volumes:
       - nacos-logs:/home/nacos/logs

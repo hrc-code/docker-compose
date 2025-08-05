@@ -17,8 +17,6 @@ services:
       - MINIO_SERVER_URL=http://minio:9000  # 集群模式下需配置
       - TZ=Asia/Shanghai                 # 时区设置
     command: server /data --console-address ":9001"  # 指定控制台端口
-    networks:
-      - dev
     logging:
       driver: "json-file"
       options:
@@ -35,9 +33,4 @@ volumes:
 
   minio_config:
 
-
-networks:
-  dev:
-    driver: bridge
-    external: true
-    name: dev   
+ 

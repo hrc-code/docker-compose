@@ -1,7 +1,7 @@
 name: portainer
 services:
   portainer:
-    image: docker.1ms.run/portainer/portainer
+    image: portainer/portainer
     container_name: portainer
     hostname: 'portainer'
     ports:
@@ -10,14 +10,5 @@ services:
     volumes:
       - //var/run/docker.sock:/var/run/docker.sock
       - ./data:/data
-    networks:
-      - dev
-
-
-networks:
-  dev:
-    driver: bridge
-    external: true
-    name: dev   
-
+ 
 
