@@ -9,6 +9,12 @@ services:
       # - "8000:8000"  # Edge Agent 通信端口（可选）
     volumes:
       - //var/run/docker.sock:/var/run/docker.sock
-      - ./data:/data
+      - data:/data
+
+
+volumes:
+    data:
+ 
+
  
 
