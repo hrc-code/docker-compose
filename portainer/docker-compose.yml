@@ -4,6 +4,7 @@ services:
     image: portainer/portainer-ce:sts
     container_name: portainer
     hostname: 'portainer'
+    restart: always
     ports:
       - "9000:9000" #  Web UI
       # - "8000:8000"  # Edge Agent 通信端口（可选）
